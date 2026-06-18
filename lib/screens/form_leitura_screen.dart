@@ -272,8 +272,9 @@ class _FormLeituraScreenState extends State<FormLeituraScreen> {
               // Menu suspenso para seleção do gênero literário do livro
               DropdownButtonFormField<String>(
                 value: _generoSelecionado,
-                decoration: const InputDecoration(labelText: 'Gênero'),
+                decoration: const InputDecoration(labelText: 'Gênero *'),
                 hint: const Text('Selecione o gênero'),
+                validator: (v) => v == null || v.isEmpty ? 'Campo obrigatório' : null,
                 items: _generosOptions.map((String genero) {
                   return DropdownMenuItem(
                     value: genero,

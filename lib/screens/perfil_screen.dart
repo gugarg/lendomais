@@ -83,6 +83,11 @@ class PerfilScreen extends StatelessWidget {
             leading: const Icon(Icons.person),
             title: const Text('Nome'),
             subtitle: Text(usuario.nome),
+            trailing: IconButton(
+              icon: const Icon(Icons.edit, size: 20),
+              onPressed: () => _editarNome(context, auth),
+              tooltip: 'Editar nome',
+            ),
           ),
           ListTile(
             leading: const Icon(Icons.email),
@@ -234,6 +239,41 @@ class PerfilScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  // Apresenta um dialog para alterar o nome de usuário
+  void _editarNome(BuildContext context, AuthService auth) {
+    final nomeController = TextEditingController(text: auth.usuarioAtual?.nome);
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Editar Nome'),
+        content: TextField(
+          controller: nomeController,
+          decoration: const InputDecoration(
+            labelText: 'Novo nome',
+            border: OutlineInputBorder(),
+          ),
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () {
+              if (nomeController.text.trim().isNotEmpty) {
+                auth.atualizarNome(nomeController.text);
+              }
+              Navigator.pop(ctx);
+            },
+            child: const Text('Salvar'),
+          ),
+        ],
       ),
     );
   }

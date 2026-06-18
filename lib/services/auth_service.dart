@@ -69,6 +69,14 @@ class AuthService extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Atualiza o nome do usuário logado
+  Future<void> atualizarNome(String novoNome) async {
+    if (_usuarioAtual == null || novoNome.trim().isEmpty) return;
+    _usuarioAtual = _usuarioAtual!.copyWith(nome: novoNome.trim());
+    await _repository.updateUsuario(_usuarioAtual!);
+    notifyListeners();
+  }
+
   // Limpa os dados da sessão atual e realiza o logout do usuário
   Future<void> logout() async {
     _usuarioAtual = null;

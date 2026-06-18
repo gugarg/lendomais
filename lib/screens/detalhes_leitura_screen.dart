@@ -36,6 +36,15 @@ class DetalhesLeituraScreen extends StatelessWidget {
     if (confirmar == true) {
       if (!context.mounted) return;
       Provider.of<LeituraService>(context, listen: false).removerLeitura(leitura.id!);
+      
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Livro excluído com sucesso!'),
+          backgroundColor: Colors.lightGreen,
+          duration: Duration(seconds: 2),
+        ),
+      );
+
       Navigator.pop(context);
     }
   }
